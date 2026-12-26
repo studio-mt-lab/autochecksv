@@ -939,6 +939,31 @@
       renderReviews();
     })();
   </script>
+  <!-- CONTADOR DE CLICS EN WHATSAPP (GA4) -->
+  <script>
+    (function () {
+      document.addEventListener('click', function (e) {
+        const link = e.target.closest('a[href*="wa.me/"]');
+        if (!link) return;
 
+        const href = link.getAttribute('href') || '';
+        const phone = href.includes('50378225707')
+          ? '7822-5707'
+          : href.includes('50373550173')
+            ? '7355-0173'
+            : 'otro';
+
+        const label = (link.textContent || '').trim().slice(0, 80);
+
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'whatsapp_click', {
+            phone: phone,
+            button_text: label,
+            transport_type: 'beacon'
+          });
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
