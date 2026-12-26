@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoCheck SV | Escáner, Mecánica y Evaluación de Daños a Domicilio</title>
+  <meta name="description" content="AutoCheck SV: Escáner automotriz a domicilio, mecánica rápida y evaluación de daños por colisión en Santa Ana y alrededores. Reporte técnico en PDF." />
+
+  <!--
+    ============================================================
+    GOOGLE ANALYTICS 4 (Para medir tráfico y clics en WhatsApp)
+    Reemplaza G-XXXXXXXXXX por tu ID real cuando lo crees en
+    analytics.google.com y descomenta el bloque de abajo.
+    ============================================================
+  -->
+  <!--
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+
+  <style>
+    :root {
+      --bg-dark: #0e1014;
+      --bg-card: #161a22;
+      --bg-card-alt: #1d222c;
+      --accent: #f5c518;
+      --accent-hover: #ffd84d;
+      --whatsapp: #25d366;
+      --whatsapp-hover: #1fb858;
+      --text-main: #f4f6f9;
+      --text-muted: #b0b7c3;
+      --border: #2a3140;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(14, 16, 20, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 680px) {
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #0e1014 !important;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700 !important;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 64px 0 56px;
+      text-align: center;
+      background: radial-gradient(circle at top center, rgba(245, 197, 24, 0.14), transparent 55%);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 197, 24, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(245, 197, 24, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 660px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      transition: transform 0.15s, background-color 0.2s;
+      cursor: pointer;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #072211;
+    }
+
+    .btn-wa:hover {
+      background: var(--whatsapp-hover);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      background: var(--bg-card);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 span {
+      color: var(--accent);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* CARDS GRID */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 10px 0 14px;
+    }
+
+    .price small {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-bottom: 22px;
+    }
+
+    .card ul li {
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      padding-left: 22px;
+      position: relative;
+      font-size: 0.96rem;
+    }
+
+    .card ul li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* MECANICA CHECKLIST */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .catalog-box {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .catalog-box h3 {
+      color: var(--accent);
+      font-size: 1.08rem;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .catalog-box ul {
+      list-style: none;
+    }
+
+    .catalog-box li {
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .catalog-box li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .safety-note {
+      margin-top: 24px;
+      background: rgba(245, 197, 24, 0.08);
+      border: 1px solid rgba(245, 197, 24, 0.35);
+      border-radius: 12px;
+      padding: 16px 20px;
+      color: var(--text-main);
+      font-size: 0.94rem;
+    }
+
+    .safety-note strong {
+      color: var(--accent);
+    }
+
+    /* STEPS */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .step {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #0e1014;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .step h4 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-phones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .footer-phones a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Auto<span>Check</span> SV</a>
+      <nav class="nav-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#mecanica">Mecánica a Domicilio</a>
+        <a href="#como-funciona">Cómo Funciona</a>
+        <a href="#servicios" class="nav-cta">Agendar</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge">📍 Servicio a domicilio en Santa Ana y alrededores</div>
+      <h1>Diagnóstico, Mecánica y <span>Evaluación de Daños</span></h1>
+      <p>
+        Vamos hasta donde esté tu vehículo. Evita estafas al comprar auto usado, cotiza daños por colisión con exactitud o realiza reparaciones directas sin llevar el carro al taller.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-wa" href="https://wa.me/50373550173?text=Hola%20AutoCheck%20SV,%20quiero%20agendar%20un%20servicio%20de%20esc%C3%A1ner%20o%20mec%C3%A1nica%20a%20domicilio." target="_blank" rel="noopener">
+          WhatsApp Escáner y Mecánica (7355-0173)
+        </a>
+        <a class="btn btn-outline" href="#servicios">Ver los 3 servicios</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOS 3 SERVICIOS PRINCIPALES -->
+  <section id="servicios">
+    <div class="container">
+      <div class="section-header">
+        <h2>Nuestros <span>3 Servicios</span></h2>
+        <p>Elige el servicio que necesitas y escríbenos directo por WhatsApp para coordinar hora y ubicación.</p>
+      </div>
+
+      <div class="cards">
+        <!-- Escáner -->
+        <article class="card">
+          <div>
+            <span class="card-tag">Compra Segura</span>
+            <h3>Escáner Automotriz a Domicilio</h3>
+            <div class="price">$25.00 <small>/ a domicilio</small></div>
+            <ul>
+              <li>Diagnóstico de fallas en Motor, Caja, ABS y Airbag</li>
+              <li>Ideal para revisar antes de comprar auto usado</li>
+              <li>Entrega de reporte técnico en PDF al instante</li>
+              <li>Disponibilidad inmediata en Santa Ana y alrededores</li>
+            </ul>
+          </div>
+          <a class="btn btn-wa btn-full" href="https://wa.me/50373550173?text=Hola%20AutoCheck%20SV,%20me%20interesa%20el%20esc%C3%A1ner%20automotriz%20a%20domicilio%20($25.00)." target="_blank" rel="noopener">
+            Agendar Escáner · 7355-0173
+          </a>
+        </article>
+
+        <!-- Colisión -->
+        <article class="card">
+          <div>
+            <span class="card-tag">Enderezado y Pintura</span>
+            <h3>Evaluación de Daños por Colisión</h3>
+            <div class="price">$25.00 <small>/ presupuesto a domicilio</small></div>
+            <ul>
+              <li>Inspección detallada de partes afectadas</li>
+              <li>Presupuesto exacto de enderezado y pintura</li>
+              <li>Profesional con 10 años de experiencia</li>
+              <li>Consulta rápida en Santa Ana y alrededores</li>
+            </ul>
+          </div>
+          <a class="btn btn-wa btn-full" href="https://wa.me/50378225707?text=Hola%20AutoCheck%20SV,%20necesito%20una%20evaluaci%C3%B3n%20de%20da%C3%B1os%20por%20colisi%C3%B3n%20a%20domicilio%20($25.00)." target="_blank" rel="noopener">
+            Cotizar Daños · 7822-5707
+          </a>
+        </article>
+
+        <!-- Mecánica -->
+        <article class="card">
+          <div>
+            <span class="card-tag">Taller Móvil</span>
+            <h3>Mecánica a Domicilio</h3>
+            <div class="price">Cotización <small>/ según reparación</small></div>
+            <ul>
+              <li>Baterías, bujías, bobinas, ventiladores y manecillas</li>
+              <li>Pastillas y discos de freno, control maestro</li>
+              <li>Inyectores (incluye motores GDI), bomba de gasolina y radiador</li>
+              <li>Atención directa en tu casa o lugar de trabajo</li>
+            </ul>
+          </div>
+          <a class="btn btn-wa btn-full" href="https://wa.me/50373550173?text=Hola%20AutoCheck%20SV,%20quiero%20cotizar%20un%20servicio%20de%20mec%C3%A1nica%20a%20domicilio.%20Mi%20veh%C3%ADculo%20es:%20" target="_blank" rel="noopener">
+            Cotizar Mecánica · 7355-0173
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DE MECÁNICA A DOMICILIO -->
+  <section id="mecanica">
+    <div class="container">
+      <div class="section-header">
+        <h2>Catálogo de <span>Mecánica a Domicilio</span></h2>
+        <p>Trabajos directos organizados según tiempo y tipo de herramienta requerida.</p>
+      </div>
+
+      <div class="catalog-grid">
+        <div class="catalog-box">
+          <h3>⚡ Rápidas y directas</h3>
+          <ul>
+            <li>Cambio de batería y revisión de carga</li>
+            <li>Bujías y bobinas de encendido</li>
+            <li>Reemplazo de control maestro / mandos eléctricos</li>
+            <li>Cambio de pastillas y discos de freno</li>
+            <li>Cambio de ventiladores / electroventilador</li>
+            <li>Cambio de manecillas, cerraduras o molduras</li>
+          </ul>
+        </div>
+
+        <div class="catalog-box">
+          <h3>🔧 Intermedias (Confirmar modelo)</h3>
+          <ul>
+            <li>Inyectores (especialmente en motores GDI)</li>
+            <li>Cambio de bomba de gasolina</li>
+            <li>Cambio de radiador y mangueras</li>
+            <li>Cambio de aceite de motor (y filtros)</li>
+          </ul>
+        </div>
+
+        <div class="catalog-box">
+          <h3>📋 Sujetas a evaluación previa</h3>
+          <ul>
+            <li>Amortiguadores (delanteros o traseros)</li>
+            <li>Cable de freno de mano</li>
+            <li>Cambio de aceite de caja (transmisión)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="safety-note">
+        <strong>Nota de seguridad:</strong> Para trabajos bajo el vehículo (frenos, cambio de aceite, cable de freno de mano o amortiguadores) se requiere que el auto esté estacionado en una <strong>superficie plana y firme</strong> (no tierra suelta ni pendientes).
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section id="como-funciona">
+    <div class="container">
+      <div class="section-header">
+        <h2>¿Cómo <span>Funciona</span>?</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>Nos escribes por WhatsApp</h4>
+          <p>Envíanos marca, año, modelo del vehículo y qué falla o servicio necesitas.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>Confirmamos precio y hora</h4>
+          <p>Te indicamos la tarifa clara y coordinamos la visita en tu ubicación.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>Llegamos y resolvemos</h4>
+          <p>Realizamos el diagnóstico o reparación en el lugar y, en escáner, recibes tu PDF al instante.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-phones">
+        <a href="https://wa.me/50373550173" target="_blank" rel="noopener">Escáner y Mecánica: 7355-0173</a>
+        <span>|</span>
+        <a href="https://wa.me/50378225707" target="_blank" rel="noopener">Evaluación de Colisión: 7822-5707</a>
+      </div>
+      <p>AutoCheck SV · Servicio automotriz a domicilio en Santa Ana y alrededores, El Salvador.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
